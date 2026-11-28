@@ -206,6 +206,24 @@
       '<div class="fit">👍 신령님이 짚어 준 자리: ' + dm.fit + '</div>' +
       '</div>' +
 
+      /* ── 공유 1장 점괘 카드 (저장 + 친구 공유) ── */
+      '<div class="card share-keep" id="shareCardBlock">' +
+      '<p class="oracle-tag">🕯️ 이 점괘, 간직하거나 자랑해 보거라</p>' +
+      '<h3 class="share-title">내 2027년 한 줄 점괘, 1장에 담았다</h3>' +
+      '<p class="share-desc">신당의 카드 한 장에 <b>일간·오행·한 줄 신탁</b>만 담았다. 이름도 생년월일시도 없으니 어디에 올려도 좋다.</p>' +
+      '<div class="share-cards">' +
+      '<div class="share-card-mini" aria-hidden="true">' +
+      '<span class="scm-top">2027 정미년 점괘</span>' +
+      '<span class="scm-day">' + dm.stem + dm.element + '(' + dm.stemHanja + dm.elementHanja + ')</span>' +
+      '<span class="scm-line">“' + (window.ShareCard ? ShareCard.describe(r).money : dm.keyword) + '”</span>' +
+      '<span class="scm-foot">6forever9-cmd.github.io/saju-2027</span>' +
+      '</div>' +
+      '</div>' +
+      '<button type="button" class="share-btn share-btn-save" id="saveCardBtn">📸 내 한 줄 점괘 카드 저장하기</button>' +
+      '<button type="button" class="share-btn share-btn-link" id="shareLinkBtn">🔗 친구한테 내 점괘 자랑·공유하기</button>' +
+      '<p class="share-note">PNG 1080×1350 · 브라우저 안에서만 그려집니다</p>' +
+      '</div>' +
+
       '<div class="card">' +
       '<h2 class="card-title">신령님이 아직 말하지 않은 것</h2>' +
       '<div class="locked">' +
@@ -227,6 +245,7 @@
     $('result').innerHTML = html;
     showScreen('result');
     $('againBtn').addEventListener('click', backToForm);
+    if (window.ShareCard) window.ShareCard.mount(r);
   }
 
   function backToForm() {

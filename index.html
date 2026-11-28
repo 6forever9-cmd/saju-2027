@@ -233,9 +233,21 @@
   </section>
 </div>
 
+<!-- 점괘 카드 미리보기 · 토스트 · 복사 대체 안내 -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="copy-fallback" id="copyFallback" hidden>
+  <div class="copy-fallback-box">
+    <p>링크가 자동으로 복사되지 않았어요. 아래 내용을 길게 눌러 복사해 주세요.</p>
+    <textarea id="copyFallbackText" readonly rows="5"></textarea>
+    <button type="button" id="copyFallbackClose">닫기</button>
+  </div>
+</div>
+
 <script src="js/solar-terms-data.js"></script>
 <script src="js/lunar-data.js"></script>
 <script src="js/manseryeok.js"></script>
+<script src="js/share-card.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
